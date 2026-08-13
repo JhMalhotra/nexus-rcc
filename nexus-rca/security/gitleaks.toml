@@ -1,0 +1,19 @@
+title = "NEXUS gitleaks config"
+
+# Use gitleaks' default detection rules; this file only adds project-specific
+# allowlisting so the demo/test fixtures don't trip false positives.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic / test-only data that looks like credentials but isn't"
+paths = [
+  '''data/incident_history\.py''',   # synthetic historical ticket corpus, IDs like TICKET-\d+
+  '''.*_test\.go''',
+]
+
+regexes = [
+  # thread IDs / demo scenario names such as "transport_link_flap-1" that
+  # gitleaks' generic-api-key heuristic occasionally flags
+  '''ci-[a-z_]+-\d+''',
+]

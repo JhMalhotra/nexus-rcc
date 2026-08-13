@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Data generated at runtime
+data/current_incident.json
+*.log
+
+# Go
+go/bin/
+go/gateway/gateway
+*.exe
+
+# CI artifacts
+reports/
+.coverage
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

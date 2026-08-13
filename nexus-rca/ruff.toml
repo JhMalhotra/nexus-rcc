@@ -1,0 +1,17 @@
+line-length = 110
+exclude = ["go", "reports", ".git"]
+
+[lint]
+# Correctness-first rule set for CI gating: syntax errors, undefined names,
+# unused imports, and star-import misuse -- the class of bug that should
+# always fail a build. Broader style/idiom rules (RUF*, UP*, etc.) are
+# left for `ruff check --select ALL` run locally/advisory, not as a merge
+# gate, since the existing codebase predates this pipeline and a wall of
+# unrelated style findings on day one would just get ignored.
+select = ["E9", "F"]
+ignore = [
+    "F841",  # allow intentionally-unused loop/seed variables in the synthetic-data generators
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["F401"]

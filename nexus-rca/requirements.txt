@@ -1,0 +1,7 @@
+langgraph
+networkx
+scikit-learn
+numpy
+pydantic
+mcp==1.9.4
+anthropic

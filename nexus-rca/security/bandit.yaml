@@ -1,0 +1,24 @@
+# Bandit (Python SAST) configuration for NEXUS.
+#
+# Scope: the runtime pipeline (orchestrator, MCP servers, evidence engine,
+# LLM interface, aggregator, digital twin) and the automation scripts that
+# call them. We deliberately do NOT loosen severity/confidence thresholds
+# here — this project talks to an LLM API and spawns subprocesses (MCP
+# servers over stdio), both areas where bandit's checks (hardcoded
+# credentials, shell injection, unsafe deserialization, etc.) earn their
+# keep rather than being noise.
+
+# B404/B603/B607: subprocess usage is intentional and load-bearing (MCP
+# servers are real subprocesses over stdio per the architecture, see
+# mcp_client.py) — but we still want bandit to flag *new* subprocess calls
+# elsewhere in the codebase for review, so we do not blanket-skip these;
+# reviewed call sites are annotated inline with `# nosec B603` instead.
+skips: []
+
+# Only scan actual project source, not vendored/third-party code if any
+# ever gets added, and not the reports/ directory CI writes into.
+exclude_dirs:
+  - .git
+  - reports
+  - go
+  - "**/__pycache__"
