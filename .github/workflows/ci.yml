@@ -126,7 +126,7 @@ jobs:
       - name: go test
         working-directory: go/gateway
         run: go test ./... -v -cover
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: alarm-gateway-binary
           path: go/gateway/bin/alarm-gateway
@@ -164,7 +164,7 @@ jobs:
           echo '```json' >> "$GITHUB_STEP_SUMMARY"
           cat reports/ai_automation_report.json >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ai-automation-report
@@ -187,7 +187,7 @@ jobs:
           cache: "pip"
       - run: pip install -r requirements.txt
       - run: python eval.py 20 | tee reports/eval_output.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: benchmark-results
           path: reports/eval_output.txt
