@@ -2,7 +2,7 @@
 
 # Lint / format
 ruff==0.6.9
-black==24.10.0
+black==26.5.1
 
 # Test
 pytest==8.3.3
